@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>BCSO Sheriff Personnel System</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<h1>BCSO Sheriff Personnel System</h1>
+
+
+<!-- LOGIN -->
+
+<div id="loginBox">
+
+<input id="user" placeholder="Username">
+<input id="pass" type="password" placeholder="Password">
+
+<button onclick="login()">Login</button>
+
+</div>
+
+
+
+<!-- ADMIN PANEL -->
+
+<div id="adminControls" style="display:none;">
+
+<h3>Add Deputy</h3>
+
+<input id="name" placeholder="Deputy Name">
+
+<label>Hire Date</label>
+<input type="date" id="date">
+
+<br><br>
+
+<button onclick="addDeputy()">Add Deputy</button>
+
+</div>
+
+
+<hr>
+
+
+<!-- COMMAND BOARD -->
+
+<div class="board">
+
+
+<div class="column sheriff" data-rank="Sheriff">
+<h3>Sheriff / Undersheriff</h3>
+<div id="sheriff"></div>
+</div>
+
+
+<div class="column chief" data-rank="Chief Deputy">
+<h3>Chief Deputy</h3>
+<div id="chief"></div>
+</div>
+
+
+<div class="column major" data-rank="Major">
+<h3>Major</h3>
+<div id="major"></div>
+</div>
+
+
+<div class="column captain" data-rank="Captain">
+<h3>Captain</h3>
+<div id="captain"></div>
+</div>
+
+
+<div class="column lieutenant" data-rank="Lieutenant">
+<h3>Lieutenant</h3>
+<div id="lieutenant"></div>
+</div>
+
+
+<div class="column sergeant" data-rank="Sergeant">
+<h3>Sergeant</h3>
+<div id="sergeant"></div>
+</div>
+
+
+<div class="column corporal" data-rank="Corporal">
+<h3>Corporal</h3>
+<div id="corporal"></div>
+</div>
+
+
+<div class="column seniordep" data-rank="Senior Deputy">
+<h3>Senior Deputy</h3>
+<div id="seniordep"></div>
+</div>
+
+
+<div class="column deputy" data-rank="Deputy">
+<h3>Deputy</h3>
+<div id="deputies"></div>
+</div>
+
+
+<div class="column probationary" data-rank="Probationary Deputy">
+<h3>Probationary</h3>
+<div id="probationary"></div>
+</div>
+
+
+</div>
+
+<div id="deputyModal" class="modal">
+
+<div class="modal-content">
+
+<div class="modal-header">
+<span id="modalRank"></span>
+<button onclick="closeDeputyModal()">✕</button>
+</div>
+
+<div class="modal-body">
+
+<h2>
+<input id="modalName" placeholder="Deputy Name">
+</h2>
+
+<p>
+Callsign:
+<input id="modalCallsign">
+</p>
+
+<div class="modal-grid">
+
+<div>
+
+<h3>Profile</h3>
+
+<p>Join Date
+<input type="date" id="modalJoin">
+</p>
+
+<p>Division
+<input id="modalDivision">
+</p>
+
+<p>Strikes
+<input type="number" id="modalStrikes">
+</p>
+
+<p>Warnings
+<input id="modalWarnings">
+</p>
+
+<p>LOA
+<input id="modalLoa">
+</p>
+
+<p>Promotion Date
+<input type="date" id="modalPromotion">
+</p>
+
+</div>
+
+<div>
+
+<h3>Activity Notes</h3>
+
+<textarea id="modalActivity"></textarea>
+
+</div>
+
+</div>
+
+<br>
+
+<button onclick="saveDeputyModal()">Save Changes</button>
+
+</div>
+
+</div>
+
+</div>
+  <script src="script.js"></script>
+</body>
+</html>
+

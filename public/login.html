@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>BCSO Admin Login</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="panel">
+
+<h2>BCSO Admin Login</h2>
+
+<input id="username" placeholder="Username">
+<input id="password" type="password" placeholder="Password">
+
+<button onclick="login()">Login</button>
+
+<p id="error"></p>
+
+
+</div>
+
+<script>
+
+async function login(){
+
+ const username = document.getElementById("username").value
+ const password = document.getElementById("password").value
+
+ const res = await fetch("/api/login",{
+  method:"POST",
+  headers:{
+   "Content-Type":"application/json"
+  },
+  body: JSON.stringify({username,password})
+ })
+
+ const data = await res.json()
+
+ if(data.success){
+
+  localStorage.setItem("admin","true")
+  localStorage.setItem("deputyName",data.deputyName)
+
+  window.location.href="/"
+
+ }else{
+
+  alert("Invalid login")
+
+ }
+
+}
+
+</script>
+
+</body>
+</html>
